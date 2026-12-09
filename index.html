@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivilMeasure Pro — Smart Construction Estimation & Rate System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark cmp-navbar sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+        <span class="cmp-logo-badge"><i class="bi bi-building-gear"></i></span>
+        <span>CivilMeasure <span class="text-orange">Pro</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="navTabs" style="display: none;">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" data-section="calculatorsSection" id="tabCalculators">
+              <i class="bi bi-calculator me-1"></i>Calculators & Estimation
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-section="ratesSection" id="tabRates">
+              <i class="bi bi-graph-up-arrow me-1"></i>Live Rates & Comparison
+            </a>
+          </li>
+          <li class="nav-item" id="projectsNavTab">
+            <a class="nav-link" href="#" data-section="projectsSection" id="tabProjects">
+              <i class="bi bi-folder2-open me-1"></i><span id="projectsTabLabel">My Projects & Tracker</span>
+            </a>
+          </li>
+          <li class="nav-item" id="adminNavTab" style="display: none;">
+            <a class="nav-link text-warning fw-semibold" href="#" data-section="adminSection" id="tabAdmin">
+              <i class="bi bi-shield-lock me-1"></i>Admin Dashboard
+            </a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center gap-3" id="userNavControls" style="display: none;">
+          <span class="badge cmp-user-badge" id="navUserBadge">Engineer</span>
+          <button class="btn btn-sm btn-outline-warning rounded-pill px-3" id="logoutBtn">
+            <i class="bi bi-box-arrow-right me-1"></i><span id="logoutBtnText">Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-3" id="globalAlertBox"></div>
+
+  <!-- SPLIT-SCREEN HERO AUTH SECTION -->
+  <section class="cmp-auth-wrapper" id="authSection">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 text-white cmp-anim-stagger">
+          <div class="cmp-hero-pill mb-3 cmp-anim-item">
+            <i class="bi bi-building-check"></i> QUANTITY SURVEYING & LIVE RATE WORKSPACE
+          </div>
+          <h1 class="display-6 fw-extrabold mb-3 cmp-anim-item">
+            Smart Construction <span class="text-orange">Estimation</span> & Live Market Rates.
+          </h1>
+          <p class="text-light opacity-75 mb-4 cmp-anim-item">
+            Calculate concrete, brickwork, plastering, flooring, and complete building BOQs with Length, Width & Height inputs, live supplier rates, and PDF reports.
+          </p>
+
+          <div class="row g-3 mb-4 cmp-anim-item">
+            <div class="col-4">
+              <div class="cmp-photo-frame">
+                <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcS4Zx057MDR4kL1ihtSuDravsCQH5NE0LsL0xZdsQkJ3j3Hf2Cg9UdwRL9yu_Zd_IesB6IYG9pDsZkfLHA" alt="Construction Site Crane" />
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="cmp-photo-frame">
+                <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQjpYmu2JLeFIKbGWzA4VW3KUhNS9gZgzRMxEDcGVnAw4a6Pli6jq40fywmnU1NUuoAO5EW5IcwkY9Vn7o" alt="Architectural Blueprints" />
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="cmp-photo-frame">
+                <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQIAKvf_DVTLLdXDhUBZ6GU4yvuVR_i6al1G9DQIdWzeBgNd2N4bwBsr8sEEYzrvCY9ktNj78dsHaue3z8" alt="Brick Masonry Work" />
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 small cmp-anim-item">
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 cmp-feature-box" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);">
+                <strong class="text-warning"><i class="bi bi-rulers me-1"></i>All-in-One Dimensions:</strong>
+                <div class="opacity-75 mt-1">Length, Width & Height for concrete, walls, plaster & flooring.</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 cmp-feature-box" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);">
+                <strong class="text-warning"><i class="bi bi-graph-up me-1"></i>Live Rates & Budget Alert:</strong>
+                <div class="opacity-75 mt-1">Sync supplier prices, track expenses, and spot budget overruns.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="cmp-login-card cmp-anim-card">
+            <div class="cmp-card-header text-center py-4">
+              <h4 class="mb-1 fw-bold text-white">CivilMeasure <span class="text-orange">Pro</span></h4>
+              <p class="mb-0 small text-light opacity-75">Login or create an account to continue</p>
+            </div>
+            <div class="p-4">
+              <ul class="nav nav-pills nav-fill mb-4 cmp-auth-pills" id="authTabs">
+                <li class="nav-item">
+                  <button class="nav-link active" id="showLoginTab" type="button">Login</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link" id="showSignupTab" type="button">Create Account</button>
+                </li>
+              </ul>
+
+              <form id="loginForm" class="cmp-form-swap">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small">Email Address</label>
+                  <input type="email" class="form-control cmp-input" id="loginEmail" placeholder="engineer@example.com" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small">Password</label>
+                  <input type="password" class="form-control cmp-input" id="loginPassword" placeholder="Enter password" required />
+                </div>
+                <button type="submit" class="btn btn-orange w-100 py-2">
+                  <i class="bi bi-box-arrow-in-right me-1"></i>Login to Workspace
+                </button>
+              </form>
+
+              <form id="signupForm" class="cmp-form-swap" style="display: none;">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small">Full Name</label>
+                  <input type="text" class="form-control cmp-input" id="signupName" placeholder="Engr. Misbah ul Haq" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small">Email Address</label>
+                  <input type="email" class="form-control cmp-input" id="signupEmail" placeholder="engineer@example.com" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small">Password</label>
+                  <input type="password" class="form-control cmp-input" id="signupPassword" placeholder="Create password" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold small">Account Role</label>
+                  <select class="form-select cmp-input" id="signupRole">
+                    <option value="user">Civil Engineer / Estimator</option>
+                    <option value="admin">System Administrator</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-orange w-100 py-2">
+                  <i class="bi bi-person-plus me-1"></i>Register Account
+                </button>
+              </form>
+
+              <hr class="my-3" />
+              <button type="button" class="btn btn-outline-dark w-100 fw-semibold py-2" style="border-radius: 10px;" id="guestModeBtn">
+                <i class="bi bi-person-badge me-1"></i>Continue as Guest (Calculators Only)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="container-fluid px-4 py-4" id="appWorkspace" style="display: none;">
+    <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center mb-4 rounded-3 cmp-anim-banner" id="guestNoticeBanner" style="display: none !important;">
+      <div>
+        <i class="bi bi-info-circle-fill me-2"></i>
+        <strong>Guest Mode:</strong> Calculators aur live rates open hain. Projects save karne ya PDF banane ke liye login/register karein.
+      </div>
+      <button class="btn btn-sm btn-dark-blue" id="guestUpgradeBtn">Register / Login</button>
+    </div>
+
+    <section id="calculatorsSection" class="app-section cmp-section-anim">
+      <div class="cmp-workspace-banner mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <span class="badge bg-warning text-dark mb-1 fw-bold">BOQ & COST ESTIMATION</span>
+          <h4 class="fw-bold text-white mb-1">Civil Measurement & Cost Estimation</h4>
+          <p class="text-light opacity-75 mb-0 small">All-in-One ya single work mein Length, Width & Height dal kar estimate banayein.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-light btn-sm fw-bold" id="clearCalculatorBtn">
+            <i class="bi bi-eraser me-1"></i>Reset
+          </button>
+          <button class="btn btn-outline-light btn-sm fw-semibold" id="resetSelectedRatesBtn" style="display: none;">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Rates
+          </button>
+          <button class="btn btn-orange btn-sm" id="quickSyncRatesBtn">
+            <i class="bi bi-arrow-repeat me-1"></i>Sync Live Rates
+          </button>
+        </div>
+      </div>
+
+      <div class="card cmp-card mb-4">
+        <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span class="small fw-bold text-dark-blue"><i class="bi bi-check2-square text-orange me-1"></i>Active Rates:</span>
+          <div class="d-flex flex-wrap gap-2 small" id="activeCalculatorRatesStrip">
+            <span class="badge bg-secondary">Loading rates...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card cmp-card h-100">
+            <div class="card-header cmp-card-header fw-bold">
+              <i class="bi bi-sliders me-2 text-warning"></i>1. Measurement & Project Parameters
+            </div>
+            <div class="card-body">
+              <form id="estimatorForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold small">Project Name *</label>
+                    <input type="text" class="form-control cmp-input" id="projName" placeholder="e.g., 5 Marla House" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold small">Site Location</label>
+                    <input type="text" class="form-control cmp-input" id="projLocation" placeholder="e.g., Mianwali" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold small">Calculator Type *</label>
+                    <select class="form-select cmp-input" id="workType">
+                      <option value="AllInOne">All-in-One Complete Construction</option>
+                      <option value="Concrete">1. Concrete Volume (RCC / PCC)</option>
+                      <option value="Brickwork">2. Brickwork Masonry</option>
+                      <option value="Plastering">3. Wall Plastering</option>
+                      <option value="Flooring">4. Flooring & Tiles</option>
+                      <option value="Area">5. Plot / Structural Area</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6" id="mixRatioGroup">
+                    <label class="form-label fw-semibold small">Mix / Mortar Ratio</label>
+                    <select class="form-select cmp-input" id="mixRatio">
+                      <option value="1:2:4">1:2:4 (M15 Standard RCC)</option>
+                      <option value="1:1.5:3">1:1.5:3 (M20 Heavy RCC)</option>
+                      <option value="1:4:8">1:4:8 (PCC Foundation Bed)</option>
+                      <option value="1:4">1:4 (Cement-Sand Mortar)</option>
+                      <option value="1:6">1:6 (Standard Brickwork/Plaster)</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-4 single-dim-field">
+                    <label class="form-label fw-semibold small">Length (ft) *</label>
+                    <input type="number" step="0.01" min="0.1" class="form-control cmp-input" id="dimLength" value="20" />
+                  </div>
+                  <div class="col-md-4 single-dim-field">
+                    <label class="form-label fw-semibold small">Width (ft) *</label>
+                    <input type="number" step="0.01" min="0.1" class="form-control cmp-input" id="dimWidth" value="15" />
+                  </div>
+                  <div class="col-md-4 single-dim-field" id="thicknessCol">
+                    <label class="form-label fw-semibold small">Height / Thickness (ft)</label>
+                    <input type="number" step="0.01" min="0.01" class="form-control cmp-input" id="dimThickness" value="0.5" />
+                  </div>
+
+                  <div class="col-12" id="allInOnePanel" style="display: none;">
+                    <div class="p-3 rounded-3 border bg-light cmp-panel-reveal">
+                      <div class="fw-bold text-dark-blue small mb-2">All-in-One Dimensions (Length, Width & Height in ft):</div>
+                      <div class="mb-2 pb-2 border-bottom">
+                        <div class="small fw-bold mb-1">1. Concrete Work</div>
+                        <div class="row g-2">
+                          <div class="col-4"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioConcL" value="30" placeholder="Length" /></div>
+                          <div class="col-4"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioConcW" value="25" placeholder="Width" /></div>
+                          <div class="col-4"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioConcH" value="0.5" placeholder="Height" /></div>
+                        </div>
+                      </div>
+                      <div class="mb-2 pb-2 border-bottom">
+                        <div class="small fw-bold mb-1">2. Brickwork Masonry</div>
+                        <div class="row g-2">
+                          <div class="col-4"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioBrickL" value="120" placeholder="Length" /></div>
+                          <div class="col-4"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioBrickW" value="0.75" placeholder="Width" /></div>
+                          <div class="col-4"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioBrickH" value="11" placeholder="Height" /></div>
+                        </div>
+                      </div>
+                      <div class="mb-2 pb-2 border-bottom">
+                        <div class="small fw-bold mb-1">3. Wall Plastering</div>
+                        <div class="row g-2">
+                          <div class="col-4"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioPlastL" value="240" placeholder="Length" /></div>
+                          <div class="col-4"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioPlastH" value="11" placeholder="Height" /></div>
+                          <div class="col-4"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioPlastT" value="0.05" placeholder="Thickness" /></div>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="small fw-bold mb-1">4. Flooring & Plot Area</div>
+                        <div class="row g-2">
+                          <div class="col-6"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioFloorL" value="45" placeholder="Length" /></div>
+                          <div class="col-6"><input type="number" step="0.01" min="0" class="form-control form-control-sm cmp-input" id="aioFloorW" value="30" placeholder="Width" /></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold small">Wastage % <span class="badge bg-warning text-dark" id="wastageHint">6%</span></label>
+                    <input type="number" step="0.5" min="0" max="50" class="form-control cmp-input" id="wastagePercent" value="6" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold small">Allocated Budget (PKR) *</label>
+                    <input type="number" step="100" min="0" class="form-control cmp-input" id="allocatedBudget" value="1500000" required />
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <button type="submit" class="btn btn-orange flex-grow-1 py-2">
+                    <i class="bi bi-lightning-charge-fill me-1"></i>Calculate Estimate
+                  </button>
+                  <button type="button" class="btn btn-outline-primary fw-bold" style="border-radius: 10px;" id="addToCombinedBoqBtn">
+                    <i class="bi bi-plus-circle me-1"></i>Add to Combined
+                  </button>
+                  <button type="button" class="btn btn-dark-blue" id="saveProjectBtn" disabled>
+                    <i class="bi bi-save me-1"></i>Save Project
+                  </button>
+                  <button type="button" class="btn btn-outline-danger fw-bold" style="border-radius: 10px; display: none;" id="guestPdfGateBtn">
+                    PDF
+                  </button>
+                </div>
+              </form>
+
+              <div class="mt-4 pt-3 border-top cmp-panel-reveal" id="combinedBoqBox" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-bold text-dark-blue small">Combined Items (<span id="combinedBoqCount">0</span>)</span>
+                  <button type="button" class="btn btn-sm btn-link text-danger p-0 small" id="clearCombinedBoqBtn">Clear</button>
+                </div>
+                <ul class="list-group list-group-flush small" id="combinedBoqList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card cmp-card h-100">
+            <div class="card-header cmp-card-header fw-bold d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-clipboard-data me-2 text-warning"></i>2. Estimation & Overrun Report</span>
+              <span class="badge bg-warning text-dark" id="rateSourceBadge">Market Rates</span>
+            </div>
+            <div class="card-body" id="estimationResultPanel">
+              <div class="text-center text-muted py-4">
+                <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQjpYmu2JLeFIKbGWzA4VW3KUhNS9gZgzRMxEDcGVnAw4a6Pli6jq40fywmnU1NUuoAO5EW5IcwkY9Vn7o" alt="BOQ Plans" class="rounded-3 mb-3 cmp-result-img" style="width: 100%; max-height: 170px; object-fit: cover;" />
+                <p class="small mb-0">Dimensions dal kar <strong>Calculate Estimate</strong> dabayein.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ratesSection" class="app-section cmp-section-anim" style="display: none;">
+      <div class="cmp-workspace-banner mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h4 class="fw-bold text-white mb-1">Live Material Rates & Supplier Comparison</h4>
+          <p class="text-light opacity-75 mb-0 small">Kisi bhi supplier ka rate calculator mein apply karein.</p>
+        </div>
+        <button class="btn btn-orange px-4 py-2" id="triggerScrapeBtn">
+          <i class="bi bi-cloud-download-fill me-1"></i>Scrape Live Rates Now
+        </button>
+      </div>
+
+      <div class="card cmp-card mb-4">
+        <div class="card-body py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div class="btn-group flex-wrap" id="rateCategoryFilters">
+            <button type="button" class="btn btn-sm btn-dark-blue active" data-cat="ALL">All Materials</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-cat="Cement">Cement</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-cat="Steel">Steel (Saria)</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-cat="Bricks">Bricks</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-cat="Sand">Sand</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-cat="Crush">Crush</button>
+          </div>
+          <span class="small text-muted" id="scrapeStatusText">Ready to fetch live supplier rates.</span>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4" id="lowestSupplierCards"></div>
+
+      <div class="card cmp-card">
+        <div class="card-header cmp-card-header fw-bold">Scraped Supplier Rate Directory</div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Category</th>
+                <th>Brand / Supplier</th>
+                <th>Unit</th>
+                <th>Rate (PKR)</th>
+                <th>Comparison</th>
+                <th>Source</th>
+                <th>Apply</th>
+              </tr>
+            </thead>
+            <tbody id="ratesTableBody">
+              <tr><td colspan="7" class="text-center py-4 text-muted">Click "Scrape Live Rates Now".</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="projectsSection" class="app-section cmp-section-anim" style="display: none;">
+      <div class="cmp-workspace-banner mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h4 class="fw-bold text-white mb-1" id="projectsSectionHeading">My Saved Estimates & Tracker</h4>
+          <p class="text-light opacity-75 mb-0 small" id="projectsSectionSub">Progress, expenses, aur PDF reports manage karein.</p>
+        </div>
+        <button class="btn btn-light btn-sm fw-bold" id="refreshProjectsBtn">Refresh</button>
+      </div>
+      <div class="row g-4" id="projectsListContainer"></div>
+    </section>
+
+    <section id="adminSection" class="app-section cmp-section-anim" style="display: none;">
+      <div class="cmp-workspace-banner mb-4">
+        <h4 class="fw-bold text-white mb-1">Admin Control Dashboard</h4>
+        <p class="text-light opacity-75 mb-0 small">All users' projects, progress, aur rates manage karein.</p>
+      </div>
+      <div class="row g-3 mb-4" id="adminKpiRow"></div>
+
+      <div class="card cmp-card mb-4">
+        <div class="card-header cmp-card-header fw-bold">All Users' Projects Monitor</div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Owner</th>
+                <th>Project</th>
+                <th>Work</th>
+                <th>Estimated</th>
+                <th>Spent</th>
+                <th>Progress</th>
+                <th>Status</th>
+                <th>PDF</th>
+              </tr>
+            </thead>
+            <tbody id="adminAllProjectsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card cmp-card mb-4">
+        <div class="card-header cmp-card-header fw-bold">Add / Verify Rate</div>
+        <div class="card-body">
+          <form id="adminAddRateForm" class="row g-3 align-items-end">
+            <div class="col-md-2">
+              <select class="form-select cmp-input" id="adminRateCat" required>
+                <option value="Cement">Cement</option>
+                <option value="Steel">Steel</option>
+                <option value="Bricks">Bricks</option>
+                <option value="Sand">Sand</option>
+                <option value="Crush">Crush</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <input type="text" class="form-control cmp-input" id="adminRateBrand" placeholder="Brand" required />
+            </div>
+            <div class="col-md-2">
+              <input type="text" class="form-control cmp-input" id="adminRateUnit" placeholder="Unit" required />
+            </div>
+            <div class="col-md-2">
+              <input type="number" step="0.01" class="form-control cmp-input" id="adminRatePrice" placeholder="Rate PKR" required />
+            </div>
+            <div class="col-md-3">
+              <button type="submit" class="btn btn-orange w-100 py-2">Save Rate</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="card cmp-card">
+            <div class="card-header cmp-card-header fw-bold">Registered Users</div>
+            <table class="table table-sm mb-0">
+              <thead class="table-dark"><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+              <tbody id="adminUsersTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card cmp-card">
+            <div class="card-header cmp-card-header fw-bold">Manage Rates</div>
+            <table class="table table-sm mb-0">
+              <thead class="table-dark"><tr><th>Category</th><th>Brand</th><th>Unit</th><th>Rate</th><th>Action</th></tr></thead>
+              <tbody id="adminRatesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALS -->
+  <div class="modal fade" id="authRequiredModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 overflow-hidden">
+        <div class="modal-header cmp-card-header text-white">
+          <h5 class="modal-title fw-bold">Account Required</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <h6 class="fw-bold text-dark-blue" id="authRequiredTitle">Register to Continue</h6>
+          <p class="text-muted small mb-3" id="authRequiredMessage">Login ya register karein.</p>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-orange py-2" id="modalGoToSignupBtn">Create Account</button>
+            <button type="button" class="btn btn-outline-dark" id="modalGoToLoginBtn">Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="editProjectModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content rounded-4 overflow-hidden">
+        <div class="modal-header cmp-card-header text-white">
+          <h5 class="modal-title fw-bold">Edit Project</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="editProjectForm">
+          <div class="modal-body">
+            <input type="hidden" id="editProjId" />
+            <div class="mb-2"><label class="form-label small fw-bold">Name</label><input type="text" class="form-control cmp-input" id="editProjName" required /></div>
+            <div class="mb-2"><label class="form-label small fw-bold">Location</label><input type="text" class="form-control cmp-input" id="editProjLocation" /></div>
+            <div class="row g-2">
+              <div class="col-6"><label class="form-label small fw-bold">Budget</label><input type="number" class="form-control cmp-input" id="editProjBudget" required /></div>
+              <div class="col-6"><label class="form-label small fw-bold">Est. Cost</label><input type="number" class="form-control cmp-input" id="editProjEstCost" required /></div>
+              <div class="col-6"><label class="form-label small fw-bold">Progress %</label><input type="number" min="0" max="100" class="form-control cmp-input" id="editProjProgress" required /></div>
+              <div class="col-6"><label class="form-label small fw-bold">Status</label><select class="form-select cmp-input" id="editProjStatus"><option value="Planned">Planned</option><option value="In Progress">In Progress</option><option value="Completed">Completed</option><option value="On Hold">On Hold</option></select></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-orange">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="expenseTrackerModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content rounded-4 overflow-hidden">
+        <div class="modal-header cmp-card-header text-white">
+          <h5 class="modal-title fw-bold">Expense Tracker</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="expModalProjectId" />
+          <form id="addExpenseForm" class="row g-2 mb-3">
+            <div class="col-md-4"><input type="text" class="form-control cmp-input" id="expTitle" placeholder="Item" required /></div>
+            <div class="col-md-3"><select class="form-select cmp-input" id="expCategory"><option value="Material">Material</option><option value="Labor">Labor</option><option value="Equipment">Equipment</option><option value="Transport">Transport</option></select></div>
+            <div class="col-md-3"><input type="number" min="1" class="form-control cmp-input" id="expAmount" placeholder="PKR" required /></div>
+            <div class="col-md-2"><button type="submit" class="btn btn-orange w-100">Add</button></div>
+          </form>
+          <table class="table table-sm table-bordered">
+            <thead class="table-dark"><tr><th>Date</th><th>Item</th><th>Category</th><th>Amount</th></tr></thead>
+            <tbody id="expenseLogsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
